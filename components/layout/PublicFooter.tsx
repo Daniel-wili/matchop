@@ -52,12 +52,12 @@ const navigation = [
 
 export default function PublicFooter() {
     return (
-        <footer className="w-full min-h-10 bg-orange-950">
+        <footer className="w-full min-h-10 bg-orange-950 text-white">
             <div className="w-full max-w-7xl relative mx-auto px-10 py-5 text-justify">
                 <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
                     <div className="w-full flex flex-col gap-5">
-                        <div className="flex gap-3 items-center">
-                            <img src="/logo.png" alt="logo Matchop" className="w-10 h-10 rounded-sm" />
+                        <div className="flex flex-col gap-3 items-center">
+                            <img src="/name.png" alt="logo Matchop" className="w-30 h-10 rounded-sm" />
                             <div className="text-white">
                                 <h3 className="text-md font-semibold">Lorem, ipsum dolor.</h3>
                                 <p>
@@ -87,12 +87,11 @@ export default function PublicFooter() {
                     </div>
 
                     <div className="w-full flex flex-col gap-5">
-                        <h3 className="text-md font-semibold text-white">Lorem ipsum dolor sit.</h3>
-                        <p className="text-white">
-                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio vero totam 
-                            aliquid, ad dicta atque, ullam quas architecto, et quidem quod molestias nostrum a reiciendis. 
-                            Optio, dolorum deleniti totam sit, inventore nulla illo cum cupiditate aliquid, aperiam recusandae 
-                            temporibus ipsa.
+                        <h3 className="text-md font-semibold text-white">Nos horaires</h3>
+                        <p>
+                            Nous somme ouvert : <br />
+                            Lundi à Samedi : 8h - 22h <br />
+                            Dimanche : 8h - 15h
                         </p>
                     </div>
 
