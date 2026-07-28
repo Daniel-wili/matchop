@@ -32,15 +32,15 @@ export default function PublicNavbar() {
     const router = useRouter()
 
     return (
-        <nav className="w-full px-5 top-0 right-0 left-0 bg-abyss/80 z-50">
-            <div className="w-full flex items-center justify-between gap-10">
+        <nav className="w-full px-5 fixed top-0 right-0 left-0 backdrop-blur-md bg-abyss/80 z-50">
+            <div className="w-full flex py-3 px-5 items-center justify-between gap-10">
                 {/* logo */}
                 <Link href='/'>
                     <div className="overflow-hidden rounded-2xl flex items-center gap-3 w-full">
-                        <div className="w-20 h-20">
+                        <div className="w-20 h-20 hidden lg:block">
                             <img src="/logo.png" alt="logo Matchop" className="object-cover w-full" />
                         </div>
-                        <div className="w-40 h-10 overflow-hidden">
+                        <div className="w-40 h-10 overflow-hidden lg:hidden">
                             <img src="/name.png" alt="logo Matchop" className="object-cover w-full" />
                         </div>
                     </div>
@@ -53,7 +53,7 @@ export default function PublicNavbar() {
                             <Link
                                 href={nav.url}
                                 key={nav.id}
-                                className="text-orange-500 font-semibold text-md capitalize"
+                                className="text-orange-500 font-semibold text-md capitalize hover:text-slate-50 transition-colors duration-300"
                             >
                                 {nav.name}
                             </Link>
@@ -65,7 +65,7 @@ export default function PublicNavbar() {
                 <div className="lg:flex hidden items-center justify-center gap-4">
                     <Button
                         onClick={() => router.push('/login')}
-                        className='px-5 py-3 bg-orange-100 hover:bg-orange-600 transition-colors duration-300 text-slate-500 hover:text-orange-50 font-semibold'
+                        className='px-5 py-3 bg-orange-200 hover:bg-orange-600 transition-colors duration-300 text-slate-900 hover:text-orange-50 font-semibold'
                     >
                         <UserCircle/> Connexion
                     </Button>

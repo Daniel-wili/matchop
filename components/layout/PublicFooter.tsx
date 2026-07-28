@@ -53,7 +53,7 @@ const navigation = [
 export default function PublicFooter() {
     return (
         <footer className="w-full min-h-10 bg-orange-950">
-            <div className="w-full max-w-7xl relative mx-auto px-10 py-5">
+            <div className="w-full max-w-7xl relative mx-auto px-10 py-5 text-justify">
                 <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
                     <div className="w-full flex flex-col gap-5">
                         <div className="flex gap-3 items-center">
