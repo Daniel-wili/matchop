@@ -7,10 +7,10 @@ export default function PublicLayout({
   children: React.ReactNode;
 }>) {
     return(
-        <main className="w-full">
+        <>
             <PublicNavbar/>
             {children}
             <PublicFooter/>
-        </main>
+        </>
     )
 }

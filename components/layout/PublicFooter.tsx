@@ -1,6 +1,12 @@
-import Link from "next/link";
+'use client'
 
-const medias = [
+import Link from "next/link";
+import { Separator } from "../ui/separator";
+import { Calendar, Mail, MapPin, Phone, Timeline, Watch } from "lucide-react";
+import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
+
+const socialLinks = [
     {
         id: 1,
         name: 'facebook',
@@ -24,81 +30,63 @@ const medias = [
         name: 'instagram',
         url: '',
         icon: '/instagram.webp'
-    }
+    },
 ]
 
-const navigation = [
+const navLinks = [
     {
+        id: 1,
         name: 'accueil',
-        url: ''
+        url: '/'
     },
     {
+        id: 2,
         name: 'à propos',
-        url: ''
+        url: '/about'
     },
     {
-        name: 'notre carte',
-        url: ''
+        id: 3,
+        name: 'menu',
+        url: '/menu'
     },
     {
-        name: 'notre menu',
-        url: ''
+        id: 4,
+        name: 'Résevation',
+        url: '/contact'
     },
     {
+        id: 5,
+        name: 'galerie',
+        url: '/about'
+    },
+    // {
+    //     id: 6,
+    //     name: 'blog',
+    //     url: ''
+    // },
+    {
+        id: 7,
         name: 'contact',
-        url: ''
+        url: '/contact'
     }
 ]
 
 export default function PublicFooter() {
+    const router = useRouter()
+    const message = encodeURIComponent("Bonjour/Bonsoir. Je vous contacte depuis Matchop. j'aimerais que nous discutions d'un projet.")
+
     return (
-        <footer className="w-full min-h-10 bg-orange-950 text-white">
-            <div className="w-full max-w-7xl relative mx-auto px-10 py-5 text-justify">
-                <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-                    <div className="w-full flex flex-col gap-5">
-                        <div className="flex flex-col gap-3 items-center">
-                            <img src="/name.png" alt="logo Matchop" className="w-30 h-10 rounded-sm" />
-                            <div className="text-white">
-                                <h3 className="text-md font-semibold">Lorem, ipsum dolor.</h3>
-                                <p>
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, modi.
-                                </p>
-                            </div>
-                        </div>
-                        <p className="text-white">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus laudantium esse ut sunt, labore alias illum eos sit quo optio magnam quod unde nemo est.
+        <footer className="w-full min-h-10 pt-10 pb-5 bg-orange-950 text-white text-md">
+            <div className="w-full max-w-7xl relative mx-auto px-10 space-y-5">
+                <div className="w-full grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-10">
+                    {/* logo et texte */}
+                    <div className="w-full flex flex-col gap-5 items-center">
+                        <img src="/name.png" alt="logo matchop" className="rounded-md" />
+                        <p className="text-justify">
+                            Cuisine savoureuse, service attentionné et moments mémorables.
                         </p>
-                    </div>
-
-                    <div className="w-full flex flex-col gap-5">
-                        <h3 className="text-md font-semibold text-white">Nagigation rapide</h3>
-                        <ul>
-                            {
-                                navigation.map((nav) => (
-                                    <li
-                                        key={nav.name}
-                                        className="text-sm text-white capitalize"
-                                    >
-                                        {nav.name}
-                                    </li>
-                                ))
-                            }
-                        </ul>
-                    </div>
-
-                    <div className="w-full flex flex-col gap-5">
-                        <h3 className="text-md font-semibold text-white">Nos horaires</h3>
-                        <p>
-                            Nous somme ouvert : <br />
-                            Lundi à Samedi : 8h - 22h <br />
-                            Dimanche : 8h - 15h
-                        </p>
-                    </div>
-
-                    <div className="w-full flex flex-col gap-5">
-                        <h3 className='text-md font-semibold text-white'>Nos médias</h3>
                         <div className="flex gap-3 items-center">
-                            {medias.map((item) => (
+                            {socialLinks.map((item) => (
                                 <a 
                                     href={item.url}
                                     key={item.id}
@@ -113,11 +101,85 @@ export default function PublicFooter() {
                             ))}
                         </div>
                     </div>
+
+                    {/* navigation */}
+                    <div className="w-full flex flex-col gap-5">
+                        <h3 className="text-xl font-semibold">Navigation</h3>
+                        <ul>
+                            {
+                                navLinks.map((link) => (
+                                    <li key={link.id}>
+                                        <Link href={link.url} className="capitalize">{link.name}</Link>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </div>
+
+                    {/* infos */}
+                    <div className="w-full flex flex-col gap-5">
+                        <h3 className="text-md font-semibold">Informations</h3>
+                        <ul className="space-y-3">
+                            <li className="flex gap-3">
+                                <MapPin/> Ngaoundere, Cameroun
+                            </li>
+                            <li className="flex gap-3 items-center">
+                                <Phone/> <Link href='tel:237687576832' target="_blanc">+237 687 576 832</Link>
+                            </li>
+                            <li className="flex gap-3 items-center">
+                                <img src="/whatsapp.webp" alt="matchop" className="w-7 h-7 rounded-full" />
+                                <Link href={`
+                                        https://wa.me/237687576832?text=${message}`
+                                    }
+                                    target="_blank"
+                                >
+                                    Discuton sur whatsapp
+                                </Link>
+                            </li>
+                            <li className="flex gap-3 items-center">
+                                <Mail/>
+                                <Link 
+                                    href='mailto:https://danielwilfriediroume302@gmail.com'
+                                    target="_blank"
+                                >
+                                    danielwilfriediroume302@gmail.com
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* horaires */}
+                    <div className="w-full flex flex-col gap-5">
+                        <h3 className="text-xl font-semibold">Horaires</h3>
+                        <ul>
+                            <li className="flex gap-2 items-center">
+                                <Calendar/> Lundi - Samedi : <br />Ouvert de 08h à 22h
+                            </li>
+                            <li className="flex gap-2 items-center">
+                                <Calendar/> Dimanche : <br />Ouvert de 08h à 17h
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* autre */}
+                    <div className="w-full flex flex-col gap-5">
+                        <h3 className="text-xl font-semibold">Appréciation</h3>
+                        <p className="text-justify">
+                            Vous avez une préoccupation, une suggestion, un apport quelconque ?
+                        </p>
+                        <Button
+                            onClick={() => router.push('/contact')}
+                            className='text-white font-semibold px-5 py-3 bg-orange-500 hover:bg-slate-400 transition-all duration-500'
+                        >
+                            Contactez nous
+                        </Button>
+                    </div>
                 </div>
-                <p className="text-center text-slate-50 text-sm mt-5">
-                    &copy; {new Date().getFullYear()} 
-                    <Link href='https://github.com/daniel-wili' target="_blanc"> Daniel Iroume, </Link>
-                    tous droits réservés.
+                <Separator/>
+                <p className="text-center text-sm">
+                    &copy; {new Date().getFullYear()} Développer par 
+                    <Link href='https://github.com/daniel-wili' target="_blanc" className="text-orange-500 italic"> Daniel Iroume. </Link> 
+                    Tous droits réservés.
                 </p>
             </div>
         </footer>

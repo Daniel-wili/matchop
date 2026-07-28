@@ -4,6 +4,7 @@ import Boissons from "@/components/menu/Boissons";
 import Dessert from "@/components/menu/Dessert";
 import Enter from "@/components/menu/Enter";
 import Menu from "@/components/menu/Menu";
+import Contact from "@/components/order/contact";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -177,7 +178,7 @@ export default function PublicPage() {
 
     return (
         <main className='w-full'>
-            <section className="w-full min-h-screen">
+            <section className="w-full h-screen">
                 <div className="w-full">
                     <Image
                         src='/hero-2.png'
@@ -313,7 +314,7 @@ export default function PublicPage() {
             </section>
 
             {/* section justificative */}
-            <section className="w-full min-h-10 py-24 bg-orange-100">
+            <section className="w-full min-h-10 py-24 bg-orange-50">
                 <div className="w-full px-10 relative mx-auto max-w-7xl space-y-10">
                     <h2 className="text-center text-orange-500 text-3xl font-semibold">Pourquoi nous choisir ?</h2>
                     <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -404,12 +405,7 @@ export default function PublicPage() {
             </section>
 
             {/* contact */}
-            {/* <section className="w-full min-h-10 py-24 bg-slate-100">
-                <div className="w-full max-w-7xl relative mx-auto space-y-10">
-                    <h2 className="text-center text-orange-500 text-3xl">Réserver une table</h2>
-                    <div className="w-full"></div>
-                </div>
-            </section> */}
+            <Contact/>
         </main>
     )
 }
